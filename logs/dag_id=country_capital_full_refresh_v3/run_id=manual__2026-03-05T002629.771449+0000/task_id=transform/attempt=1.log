@@ -1,0 +1,28 @@
+[2026-03-05T00:26:33.992+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: country_capital_full_refresh_v3.transform manual__2026-03-05T00:26:29.771449+00:00 [queued]>
+[2026-03-05T00:26:34.189+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: country_capital_full_refresh_v3.transform manual__2026-03-05T00:26:29.771449+00:00 [queued]>
+[2026-03-05T00:26:34.190+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 1
+[2026-03-05T00:26:34.205+0000] {taskinstance.py:2217} INFO - Executing <Task(_PythonDecoratedOperator): transform> on 2026-03-05 00:26:29.771449+00:00
+[2026-03-05T00:26:34.214+0000] {standard_task_runner.py:60} INFO - Started process 601 to run task
+[2026-03-05T00:26:34.221+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'country_capital_full_refresh_v3', 'transform', 'manual__2026-03-05T00:26:29.771449+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/country_capital_full_refresh_v3.py', '--cfg-path', '/tmp/tmpvxey863n']
+[2026-03-05T00:26:34.225+0000] {standard_task_runner.py:88} INFO - Job 6: Subtask transform
+[2026-03-05T00:26:34.318+0000] {task_command.py:423} INFO - Running <TaskInstance: country_capital_full_refresh_v3.transform manual__2026-03-05T00:26:29.771449+00:00 [running]> on host 921d4333892d
+[2026-03-05T00:26:34.448+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='country_capital_full_refresh_v3' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-03-05T00:26:29.771449+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-05T00:26:29.771449+00:00'
+[2026-03-05T00:26:34.451+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/decorators/base.py", line 241, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/country_capital_full_refresh_v3.py", line 42, in transform
+    country, capital = line.split(",")
+ValueError: too many values to unpack (expected 2)
+[2026-03-05T00:26:34.469+0000] {taskinstance.py:1149} INFO - Marking task as FAILED. dag_id=country_capital_full_refresh_v3, task_id=transform, execution_date=20260305T002629, start_date=20260305T002633, end_date=20260305T002634
+[2026-03-05T00:26:34.483+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 6 for task transform (too many values to unpack (expected 2); 601)
+[2026-03-05T00:26:34.516+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-03-05T00:26:34.543+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

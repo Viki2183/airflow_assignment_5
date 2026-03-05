@@ -1,0 +1,38 @@
+[2026-03-05T00:38:51.392+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: country_capital_full_refresh_v3.load scheduled__2026-03-04T00:00:00+00:00 [queued]>
+[2026-03-05T00:38:51.521+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: country_capital_full_refresh_v3.load scheduled__2026-03-04T00:00:00+00:00 [queued]>
+[2026-03-05T00:38:51.522+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 1
+[2026-03-05T00:38:51.536+0000] {taskinstance.py:2217} INFO - Executing <Task(_PythonDecoratedOperator): load> on 2026-03-04 00:00:00+00:00
+[2026-03-05T00:38:51.542+0000] {standard_task_runner.py:60} INFO - Started process 233 to run task
+[2026-03-05T00:38:51.547+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'country_capital_full_refresh_v3', 'load', 'scheduled__2026-03-04T00:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/country_capital_full_refresh_v3.py', '--cfg-path', '/tmp/tmpz5cpiq64']
+[2026-03-05T00:38:51.552+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask load
+[2026-03-05T00:38:51.644+0000] {task_command.py:423} INFO - Running <TaskInstance: country_capital_full_refresh_v3.load scheduled__2026-03-04T00:00:00+00:00 [running]> on host 67e410014d12
+[2026-03-05T00:38:51.757+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='country_capital_full_refresh_v3' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-03-04T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-04T00:00:00+00:00'
+[2026-03-05T00:38:51.779+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/decorators/base.py", line 241, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/country_capital_full_refresh_v3.py", line 55, in load
+    cursor = get_snowflake_cursor()
+  File "/opt/airflow/dags/country_capital_full_refresh_v3.py", line 12, in get_snowflake_cursor
+    conn = hook.get_conn()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/snowflake/hooks/snowflake.py", line 277, in get_conn
+    conn_config = self._get_conn_params()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/snowflake/hooks/snowflake.py", line 185, in _get_conn_params
+    conn = self.get_connection(self.snowflake_conn_id)  # type: ignore[attr-defined]
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/hooks/base.py", line 82, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/connection.py", line 514, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `snowflake_conn` isn't defined
+[2026-03-05T00:38:51.792+0000] {taskinstance.py:1149} INFO - Marking task as FAILED. dag_id=country_capital_full_refresh_v3, task_id=load, execution_date=20260304T000000, start_date=20260305T003851, end_date=20260305T003851
+[2026-03-05T00:38:51.804+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 4 for task load (The conn_id `snowflake_conn` isn't defined; 233)
+[2026-03-05T00:38:51.840+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-03-05T00:38:51.857+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check
